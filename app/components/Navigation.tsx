@@ -2,14 +2,18 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useLanguage } from '../lib/LanguageContext';
+import { TRANSLATIONS } from '../lib/data';
 
 export default function Navigation() {
   const pathname = usePathname();
+  const { language } = useLanguage();
+  const t = TRANSLATIONS[language];
 
   const tabs = [
-    { name: 'Matches', href: '/' },
-    { name: 'Points Table', href: '/standings' },
-    { name: 'Stats', href: '/stats' },
+    { name: t.matches, href: '/' },
+    { name: t.standings, href: '/standings' },
+    { name: t.stats, href: '/stats' },
   ];
 
   return (
