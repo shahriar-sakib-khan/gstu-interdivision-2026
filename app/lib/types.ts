@@ -19,6 +19,7 @@ export interface Match {
 
 export interface Standing {
   team: string;
+  group?: string;
   played: number;
   won: number;
   drawn: number;

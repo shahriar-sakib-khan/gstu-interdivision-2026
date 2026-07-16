@@ -1,12 +1,4 @@
-'use client';
-
-import { useLanguage } from '../lib/LanguageContext';
-import { TRANSLATIONS } from '../lib/data';
-
 export default function Header() {
-  const { language, toggleLanguage } = useLanguage();
-  const t = TRANSLATIONS[language];
-
   return (
     <header className="sticky top-0 z-50 bg-white/80 dark:bg-slate-950/50 backdrop-blur-xl border-b border-gray-200 dark:border-white/10">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
@@ -20,17 +12,10 @@ export default function Header() {
               </svg>
             </div>
             <div>
-              <h1 className="text-xl font-bold bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-400 bg-clip-text text-transparent">{t.title}</h1>
-              <p className="text-xs font-medium text-gray-500 dark:text-blue-400/80 uppercase tracking-wider">{t.subtitle}</p>
+              <h1 className="text-xl font-bold bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-400 bg-clip-text text-transparent">GSTU Inter-Division</h1>
+              <p className="text-xs font-medium text-gray-500 dark:text-blue-400/80 uppercase tracking-wider">Football Tournament 2026</p>
             </div>
           </div>
-          
-          <button
-            onClick={toggleLanguage}
-            className="px-3 py-1.5 text-sm font-medium rounded-full bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
-          >
-            {language === 'en' ? 'BN' : 'EN'}
-          </button>
         </div>
       </div>
     </header>

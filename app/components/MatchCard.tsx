@@ -1,9 +1,5 @@
-'use client';
-
 import { Match } from '../lib/types';
 import { getTeamGradient } from '../lib/utils';
-import { useLanguage } from '../lib/LanguageContext';
-import { TRANSLATIONS } from '../lib/data';
 
 const FootballIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
@@ -18,20 +14,16 @@ const renderFootballs = (count: number) => {
 };
 
 export default function MatchCard({ match }: { match: Match }) {
-  const { language } = useLanguage();
-  const t = TRANSLATIONS[language];
   const isFullTime = match.status === 'FULL_TIME';
   
-  // Use a short name for the logo (first 3 characters or translation equivalent)
+  // Use a short name for the logo (first 2 characters)
   const getTeamLogo = (teamName: string) => {
-    const translatedName = t[teamName.toLowerCase() as keyof typeof t] || teamName;
-    return translatedName.substring(0, 3);
+    if (teamName === 'TBD') return 'TBD';
+    return teamName.substring(0, 2).toUpperCase();
   };
 
-  const translatedHomeTeam = t[match.homeTeam.toLowerCase() as keyof typeof t] || match.homeTeam;
-  const translatedAwayTeam = t[match.awayTeam.toLowerCase() as keyof typeof t] || match.awayTeam;
-  const matchTime = match.time === 'TBD' ? t.timeTBD : match.time;
-  const matchStatus = match.status === 'FULL_TIME' ? t.ft : match.status === 'LIVE' ? <span className="text-red-500 dark:text-red-400">{t.live}</span> : match.status;
+  const matchTime = match.time;
+  const matchStatus = match.status === 'FULL_TIME' ? 'FT' : match.status === 'LIVE' ? <span className="text-red-500 dark:text-red-400">LIVE</span> : match.status;
 
   return (
     <div className="bg-white dark:bg-[#303134] rounded-2xl border border-gray-200 dark:border-[#3c4043] overflow-hidden mb-4 hover:scale-[1.01] hover:shadow-md transition-all">
@@ -51,7 +43,7 @@ export default function MatchCard({ match }: { match: Match }) {
           <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${getTeamGradient(match.homeTeam)} flex items-center justify-center text-sm font-bold text-white shadow-inner`}>
             {getTeamLogo(match.homeTeam)}
           </div>
-          <span className="font-medium text-gray-900 dark:text-[#e8eaed] text-sm sm:text-base">{translatedHomeTeam}</span>
+          <span className="font-medium text-gray-900 dark:text-[#e8eaed] text-sm sm:text-base">{match.homeTeam}</span>
         </div>
 
         {/* Center Score or Time */}
@@ -74,7 +66,7 @@ export default function MatchCard({ match }: { match: Match }) {
           <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${getTeamGradient(match.awayTeam)} flex items-center justify-center text-sm font-bold text-white shadow-inner`}>
             {getTeamLogo(match.awayTeam)}
           </div>
-          <span className="font-medium text-gray-900 dark:text-[#e8eaed] text-sm sm:text-base">{translatedAwayTeam}</span>
+          <span className="font-medium text-gray-900 dark:text-[#e8eaed] text-sm sm:text-base">{match.awayTeam}</span>
         </div>
       </div>
       
@@ -107,7 +99,7 @@ export default function MatchCard({ match }: { match: Match }) {
             <svg className="w-3.5 h-3.5 text-blue-500 dark:text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path strokeLinecap="round" strokeLinejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
             </svg>
-            <span className="text-gray-500 dark:text-[#9aa0a6]">{t.motm}:</span> {match.motm}
+            <span className="text-gray-500 dark:text-[#9aa0a6]">MOTM:</span> {match.motm}
           </span>
         </div>
       )}

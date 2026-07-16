@@ -1,14 +1,7 @@
-'use client';
-
 import { Standing } from '../lib/types';
 import { getTeamGradient } from '../lib/utils';
-import { useLanguage } from '../lib/LanguageContext';
-import { TRANSLATIONS } from '../lib/data';
 
-export default function StandingsTable({ standings }: { standings: Standing[] }) {
-  const { language } = useLanguage();
-  const t = TRANSLATIONS[language];
-
+export default function StandingsTable({ standings, title }: { standings: Standing[], title?: string }) {
   const sortedStandings = [...standings].sort((a, b) => {
     if (b.points !== a.points) return b.points - a.points;
     if (b.goalDifference !== a.goalDifference) return b.goalDifference - a.goalDifference;
@@ -16,18 +9,22 @@ export default function StandingsTable({ standings }: { standings: Standing[] })
   });
 
   const getTeamLogo = (teamName: string) => {
-    const translatedName = t[teamName.toLowerCase() as keyof typeof t] || teamName;
-    return translatedName.substring(0, 3);
+    return teamName.substring(0, 2).toUpperCase();
   };
 
   return (
     <div className="bg-white dark:bg-[#303134] rounded-2xl border border-gray-200 dark:border-[#3c4043] overflow-hidden mb-6 shadow-sm">
+      {title && (
+        <div className="px-4 py-3 border-b border-gray-100 dark:border-[#3c4043] bg-gray-50/50 dark:bg-[#202124]/50">
+          <h3 className="font-semibold text-gray-900 dark:text-[#e8eaed]">{title}</h3>
+        </div>
+      )}
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
             <tr className="bg-gray-50 dark:bg-[#202124] border-b border-gray-200 dark:border-[#3c4043]">
               <th className="px-4 py-3 font-medium text-xs text-gray-500 dark:text-[#9aa0a6] pl-5">#</th>
-              <th className="px-4 py-3 font-medium text-xs text-gray-500 dark:text-[#9aa0a6]">{t.club}</th>
+              <th className="px-4 py-3 font-medium text-xs text-gray-500 dark:text-[#9aa0a6]">Club</th>
               <th className="px-4 py-3 font-medium text-xs text-gray-500 dark:text-[#9aa0a6] text-center">MP</th>
               <th className="px-4 py-3 font-medium text-xs text-gray-500 dark:text-[#9aa0a6] text-center">W</th>
               <th className="px-4 py-3 font-medium text-xs text-gray-500 dark:text-[#9aa0a6] text-center">D</th>
@@ -53,7 +50,7 @@ export default function StandingsTable({ standings }: { standings: Standing[] })
                       {getTeamLogo(team.team)}
                     </div>
                     <span className="font-medium text-gray-900 dark:text-[#e8eaed] text-sm">
-                      {t[team.team.toLowerCase() as keyof typeof t] || team.team}
+                      {team.team}
                     </span>
                   </div>
                 </td>
@@ -72,7 +69,7 @@ export default function StandingsTable({ standings }: { standings: Standing[] })
       </div>
       <div className="px-4 py-3 border-t border-gray-100 dark:border-[#3c4043] flex items-center gap-2 text-xs text-gray-500 dark:text-[#9aa0a6]">
         <div className="w-2 h-2 rounded-sm bg-emerald-500"></div>
-        <span>{t.qualifyText}</span>
+        <span>Top 2 teams of each group qualify for Semi-Finals</span>
       </div>
     </div>
   );

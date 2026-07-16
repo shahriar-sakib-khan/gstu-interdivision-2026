@@ -1,14 +1,7 @@
-'use client';
-
 import { PlayerStat } from '../lib/types';
 import { getTeamGradient } from '../lib/utils';
-import { useLanguage } from '../lib/LanguageContext';
-import { TRANSLATIONS } from '../lib/data';
 
 export default function TopStats({ stats }: { stats: PlayerStat[] }) {
-  const { language } = useLanguage();
-  const t = TRANSLATIONS[language];
-
   const sortedStats = [...stats]
     .filter(s => s.goals > 0)
     .sort((a, b) => b.goals - a.goals);
@@ -16,12 +9,12 @@ export default function TopStats({ stats }: { stats: PlayerStat[] }) {
   return (
     <div className="bg-white dark:bg-[#303134] rounded-2xl border border-gray-200 dark:border-[#3c4043] overflow-hidden mb-6 shadow-sm">
       <div className="px-4 py-3 border-b border-gray-100 dark:border-[#3c4043]">
-        <h3 className="font-semibold text-gray-900 dark:text-[#e8eaed]">{t.statLeaders}</h3>
+        <h3 className="font-semibold text-gray-900 dark:text-[#e8eaed]">Stat Leaders</h3>
       </div>
       
       <div className="px-4 py-2 border-b border-gray-100 dark:border-[#3c4043] flex justify-between text-xs text-gray-500 dark:text-[#9aa0a6]">
-        <span>{t.player}</span>
-        <span>{t.goals}</span>
+        <span>Player</span>
+        <span>Goals</span>
       </div>
 
       <div className="flex flex-col divide-y divide-gray-100 dark:divide-[#3c4043]">
@@ -35,7 +28,7 @@ export default function TopStats({ stats }: { stats: PlayerStat[] }) {
                   <div className="flex items-center gap-1.5 mt-0.5">
                     <div className={`w-2.5 h-2.5 rounded-sm bg-gradient-to-br ${getTeamGradient(player.team)} shadow-inner`} />
                     <div className="text-xs text-gray-500 dark:text-[#9aa0a6]">
-                      {t[player.team.toLowerCase() as keyof typeof t] || player.team}
+                      {player.team}
                     </div>
                   </div>
                 </div>
