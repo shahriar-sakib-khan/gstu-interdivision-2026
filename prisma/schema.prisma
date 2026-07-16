@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id           String @id @default(cuid())
+  username     String @unique
+  passwordHash String
+}
+
+model Match {
+  id        String   @id @default(cuid())
+  date      String
+  time      String
+  homeTeam  String
+  awayTeam  String
+  homeScore Int      @default(0)
+  awayScore Int      @default(0)
+  status    String   @default("SCHEDULED") // SCHEDULED, LIVE, FULL_TIME
+  motm      String?
+  goals     Goal[]
+}
+
+model Goal {
+  id         String @id @default(cuid())
+  matchId    String
+  teamType   String // 'HOME' or 'AWAY'
+  playerName String
+  count      Int    @default(1)
+  match      Match  @relation(fields: [matchId], references: [id], onDelete: Cascade)
+}

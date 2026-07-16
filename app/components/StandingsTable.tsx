@@ -9,7 +9,7 @@ export default function StandingsTable({ standings, title }: { standings: Standi
   });
 
   const getTeamLogo = (teamName: string) => {
-    return teamName.substring(0, 2).toUpperCase();
+    return teamName.substring(0, 3).toUpperCase();
   };
 
   return (

@@ -16,10 +16,10 @@ const renderFootballs = (count: number) => {
 export default function MatchCard({ match }: { match: Match }) {
   const isFullTime = match.status === 'FULL_TIME';
   
-  // Use a short name for the logo (first 2 characters)
+  // Use a short name for the logo (first 3 characters)
   const getTeamLogo = (teamName: string) => {
     if (teamName === 'TBD') return 'TBD';
-    return teamName.substring(0, 2).toUpperCase();
+    return teamName.substring(0, 3).toUpperCase();
   };
 
   const matchTime = match.time;
