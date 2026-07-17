@@ -98,7 +98,7 @@ function titleCase(str: string) {
   return str
     .toLowerCase()
     .split(' ')
-    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .map((word: string) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ');
 }
 
@@ -141,7 +141,7 @@ export async function getPlayerSuggestions() {
     select: { playerName: true },
     distinct: ['playerName']
   });
-  return goals.map(g => g.playerName);
+  return goals.map((g: any) => g.playerName);
 }
 
 async function recalculateMatchScore(matchId: string) {
