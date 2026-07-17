@@ -11,7 +11,7 @@ export interface Match {
   awayTeam: string;
   homeScore?: number;
   awayScore?: number;
-  status: 'SCHEDULED' | 'LIVE' | 'FULL_TIME';
+  status: 'SCHEDULED' | 'LIVE' | 'HALF_TIME' | 'FULL_TIME';
   homeGoals?: Goal[];
   awayGoals?: Goal[];
   motm?: string;
