@@ -13,7 +13,7 @@ export default async function AdminDashboard() {
     return isNaN(d.getTime()) ? new Date(2100, 0, 1).getTime() : d.getTime();
   };
 
-  matches.sort((a, b) => parseMatchDate(a) - parseMatchDate(b));
+  matches.sort((a: any, b: any) => parseMatchDate(a) - parseMatchDate(b));
 
   const matchesWithNumber = matches.map((match, index) => ({
     ...match,
