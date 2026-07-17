@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -14,17 +16,17 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: #000000;
     --foreground: #ededed;
   }
 }
 
 body {
-  @apply bg-gray-50 text-gray-900 antialiased;
+  @apply antialiased selection:bg-blue-500/30 selection:text-blue-900;
 }
 
-@media (prefers-color-scheme: dark) {
-  body {
-    @apply bg-[#202124] text-gray-200;
-  }
+.dark body {
+  @apply selection:text-white;
+  background-image: radial-gradient(circle at top center, rgba(30, 41, 59, 0.4) 0%, rgba(0, 0, 0, 1) 100%);
+  background-attachment: fixed;
 }

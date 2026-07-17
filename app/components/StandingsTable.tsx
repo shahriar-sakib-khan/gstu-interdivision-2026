@@ -13,63 +13,53 @@ export default function StandingsTable({ standings, title }: { standings: Standi
   };
 
   return (
-    <div className="bg-white dark:bg-[#303134] rounded-2xl border border-gray-200 dark:border-[#3c4043] overflow-hidden mb-6 shadow-sm">
-      {title && (
-        <div className="px-4 py-3 border-b border-gray-100 dark:border-[#3c4043] bg-gray-50/50 dark:bg-[#202124]/50">
-          <h3 className="font-semibold text-gray-900 dark:text-[#e8eaed]">{title}</h3>
-        </div>
-      )}
-      <div className="overflow-x-auto">
-        <table className="w-full text-left border-collapse">
-          <thead>
-            <tr className="bg-gray-50 dark:bg-[#202124] border-b border-gray-200 dark:border-[#3c4043]">
-              <th className="px-4 py-3 font-medium text-xs text-gray-500 dark:text-[#9aa0a6] pl-5">#</th>
-              <th className="px-4 py-3 font-medium text-xs text-gray-500 dark:text-[#9aa0a6]">Club</th>
-              <th className="px-4 py-3 font-medium text-xs text-gray-500 dark:text-[#9aa0a6] text-center">MP</th>
-              <th className="px-4 py-3 font-medium text-xs text-gray-500 dark:text-[#9aa0a6] text-center">W</th>
-              <th className="px-4 py-3 font-medium text-xs text-gray-500 dark:text-[#9aa0a6] text-center">D</th>
-              <th className="px-4 py-3 font-medium text-xs text-gray-500 dark:text-[#9aa0a6] text-center">L</th>
-              <th className="px-4 py-3 font-medium text-xs text-gray-500 dark:text-[#9aa0a6] text-center">GF</th>
-              <th className="px-4 py-3 font-medium text-xs text-gray-500 dark:text-[#9aa0a6] text-center">GA</th>
-              <th className="px-4 py-3 font-medium text-xs text-gray-500 dark:text-[#9aa0a6] text-center">GD</th>
-              <th className="px-4 py-3 font-medium text-xs text-gray-500 dark:text-[#9aa0a6] text-center">Pts</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-100 dark:divide-[#3c4043]">
-            {sortedStandings.map((team, idx) => (
-              <tr key={team.team} className="hover:bg-gray-50 dark:hover:bg-[#3c4043] transition-colors">
-                <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700 dark:text-[#9aa0a6] relative">
-                  {idx < 2 && (
-                    <div className="absolute left-0 top-0 bottom-0 w-1 bg-emerald-500" />
-                  )}
-                  <span className="pl-1">{idx + 1}</span>
-                </td>
-                <td className="px-4 py-3 whitespace-nowrap">
-                  <div className="flex items-center gap-3">
-                    <div className={`w-6 h-6 rounded bg-gradient-to-br ${getTeamGradient(team.team)} flex items-center justify-center text-[10px] font-bold text-white shadow-inner`}>
-                      {getTeamLogo(team.team)}
-                    </div>
-                    <span className="font-medium text-gray-900 dark:text-[#e8eaed] text-sm">
-                      {team.team}
-                    </span>
-                  </div>
-                </td>
-                <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700 dark:text-[#e8eaed] text-center">{team.played}</td>
-                <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700 dark:text-[#e8eaed] text-center">{team.won}</td>
-                <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700 dark:text-[#e8eaed] text-center">{team.drawn}</td>
-                <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700 dark:text-[#e8eaed] text-center">{team.lost}</td>
-                <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700 dark:text-[#e8eaed] text-center">{team.goalsFor}</td>
-                <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700 dark:text-[#e8eaed] text-center">{team.goalsAgainst}</td>
-                <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700 dark:text-[#e8eaed] text-center">{team.goalDifference > 0 ? `+${team.goalDifference}` : team.goalDifference}</td>
-                <td className="px-4 py-3 whitespace-nowrap text-sm font-bold text-gray-900 dark:text-[#e8eaed] text-center">{team.points}</td>
+    <div className="mb-12">
+      <h3 className="text-[11px] font-bold text-gray-500 dark:text-gray-400 tracking-[0.2em] uppercase px-2 mb-4 mt-6 flex items-center gap-3 transition-colors">
+        <span className="w-8 h-px bg-gray-300 dark:bg-white/20 transition-colors"></span>
+        <span>{title}</span>
+        <span className="w-8 h-px bg-gray-300 dark:bg-white/20 transition-colors"></span>
+      </h3>
+      <div className="bg-white dark:bg-white/[0.02] backdrop-blur-md rounded-[24px] border border-gray-100 dark:border-white/10 overflow-hidden shadow-xl dark:shadow-2xl transition-colors">
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm text-left">
+            <thead className="text-[10px] text-gray-500 uppercase tracking-widest bg-gray-50/50 dark:bg-white/[0.02] border-b border-gray-100 dark:border-white/10 transition-colors">
+              <tr>
+                <th className="px-6 py-4 font-semibold">Club</th>
+                <th className="px-4 py-4 font-semibold text-center">MP</th>
+                <th className="px-4 py-4 font-semibold text-center">W</th>
+                <th className="px-4 py-4 font-semibold text-center">D</th>
+                <th className="px-4 py-4 font-semibold text-center">L</th>
+                <th className="px-4 py-4 font-semibold text-center hidden sm:table-cell text-gray-500 dark:text-gray-400">GF</th>
+                <th className="px-4 py-4 font-semibold text-center hidden sm:table-cell text-gray-500 dark:text-gray-400">GA</th>
+                <th className="px-4 py-4 font-semibold text-center text-gray-500 dark:text-gray-400">GD</th>
+                <th className="px-6 py-4 font-bold text-center text-gray-900 dark:text-white">Pts</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <div className="px-4 py-3 border-t border-gray-100 dark:border-[#3c4043] flex items-center gap-2 text-xs text-gray-500 dark:text-[#9aa0a6]">
-        <div className="w-2 h-2 rounded-sm bg-emerald-500"></div>
-        <span>Top 2 teams of each group qualify for Semi-Finals</span>
+            </thead>
+            <tbody className="divide-y divide-gray-100 dark:divide-white/5 transition-colors">
+              {sortedStandings.map((stat, idx) => (
+                <tr key={stat.team} className="hover:bg-black/5 dark:hover:bg-white/[0.02] transition-colors duration-200">
+                  <td className="px-4 sm:px-6 py-4">
+                    <div className="flex items-center gap-2 sm:gap-3">
+                      <span className={`text-[10px] sm:text-xs font-bold w-3 sm:w-5 ${idx < 2 ? 'text-gray-900 dark:text-white' : 'text-gray-400 dark:text-gray-600'}`}>{idx + 1}</span>
+                      <div className={`w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br ${getTeamGradient(stat.team)} flex items-center justify-center text-[8px] sm:text-[10px] font-bold text-white shadow-inner ring-1 ring-black/10 dark:ring-white/10 shrink-0`}>
+                        {stat.team.substring(0, 3).toUpperCase()}
+                      </div>
+                      <span className="font-medium text-gray-800 dark:text-gray-200 tracking-tight sm:tracking-wide text-[11px] sm:text-sm truncate transition-colors">{stat.team}</span>
+                    </div>
+                  </td>
+                  <td className="px-2 sm:px-4 py-4 text-center text-gray-500 dark:text-gray-400 text-[11px] sm:text-sm transition-colors">{stat.played}</td>
+                  <td className="px-2 sm:px-4 py-4 text-center text-gray-500 dark:text-gray-400 text-[11px] sm:text-sm transition-colors">{stat.won}</td>
+                  <td className="px-2 sm:px-4 py-4 text-center text-gray-500 dark:text-gray-400 text-[11px] sm:text-sm transition-colors">{stat.drawn}</td>
+                  <td className="px-2 sm:px-4 py-4 text-center text-gray-500 dark:text-gray-400 text-[11px] sm:text-sm transition-colors">{stat.lost}</td>
+                  <td className="px-2 sm:px-4 py-4 text-center text-gray-400 dark:text-gray-500 text-[11px] sm:text-sm hidden sm:table-cell transition-colors">{stat.goalsFor}</td>
+                  <td className="px-2 sm:px-4 py-4 text-center text-gray-400 dark:text-gray-500 text-[11px] sm:text-sm hidden sm:table-cell transition-colors">{stat.goalsAgainst}</td>
+                  <td className="px-2 sm:px-4 py-4 text-center font-medium text-gray-600 dark:text-gray-300 text-[11px] sm:text-sm transition-colors">{stat.goalDifference > 0 ? `+${stat.goalDifference}` : stat.goalDifference}</td>
+                  <td className="px-4 sm:px-6 py-4 text-center font-bold text-gray-900 dark:text-white text-sm sm:text-base transition-colors">{stat.points}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );

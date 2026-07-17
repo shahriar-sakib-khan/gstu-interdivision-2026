@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
   url      = env("DATABASE_URL")
 }
 
@@ -27,10 +27,11 @@ model Match {
 }
 
 model Goal {
-  id         String @id @default(cuid())
+  id         String  @id @default(cuid())
   matchId    String
-  teamType   String // 'HOME' or 'AWAY'
+  teamType   String  // 'HOME' or 'AWAY'
   playerName String
-  count      Int    @default(1)
-  match      Match  @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  count      Int     @default(1)
+  isOwnGoal  Boolean @default(false)
+  match      Match   @relation(fields: [matchId], references: [id], onDelete: Cascade)
 }

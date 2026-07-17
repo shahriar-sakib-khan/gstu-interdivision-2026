@@ -1,35 +1,62 @@
-import TopStats from '../components/TopStats';
+import TopStats, { StatItem } from '../components/TopStats';
 import { prisma } from '../lib/prisma';
-import { PlayerStat } from '../lib/types';
 
 export default async function StatsPage() {
-  const goals = await prisma.goal.findMany({
-    include: { match: true }
+  const matches = await prisma.match.findMany({
+    include: { goals: true }
   });
 
-  const playerStatsMap = new Map<string, PlayerStat>();
+  const playerStatsMap = new Map<string, StatItem>();
+  const motmMap = new Map<string, StatItem>();
 
-  for (const goal of goals) {
-    const team = goal.teamType === 'HOME' ? goal.match.homeTeam : goal.match.awayTeam;
-    const key = `${goal.playerName}-${team}`;
-    
-    if (!playerStatsMap.has(key)) {
-      playerStatsMap.set(key, {
-        name: goal.playerName,
-        team: team,
-        goals: 0
-      });
+  for (const match of matches) {
+    // Process MOTM
+    if (match.motm) {
+      // Find team if player has scored goals
+      let team = undefined;
+      const playerGoal = match.goals.find(g => g.playerName.toLowerCase() === match.motm!.toLowerCase());
+      if (playerGoal) {
+        team = playerGoal.teamType === 'HOME' ? match.homeTeam : match.awayTeam;
+      }
+
+      const motmKey = match.motm.toLowerCase();
+      if (!motmMap.has(motmKey)) {
+        motmMap.set(motmKey, { name: match.motm, team, count: 0 });
+      }
+      motmMap.get(motmKey)!.count += 1;
     }
-    
-    playerStatsMap.get(key)!.goals += goal.count;
+
+    // Process Goals
+    for (const goal of match.goals) {
+      if (goal.isOwnGoal) continue;
+
+      const team = goal.teamType === 'HOME' ? match.homeTeam : match.awayTeam;
+      const key = `${goal.playerName}-${team}`;
+      
+      if (!playerStatsMap.has(key)) {
+        playerStatsMap.set(key, {
+          name: goal.playerName,
+          team: team,
+          count: 0
+        });
+      }
+      
+      playerStatsMap.get(key)!.count += goal.count;
+    }
   }
 
   const PLAYER_STATS = Array.from(playerStatsMap.values());
+  const MOTM_STATS = Array.from(motmMap.values());
 
   return (
-    <div className="flex flex-col gap-2">
-      <h2 className="text-xl font-bold text-gray-900 dark:text-[#e8eaed] mb-2 px-1">Player Statistics</h2>
-      <TopStats stats={PLAYER_STATS} />
+    <div className="flex flex-col gap-8 mb-12">
+      <div>
+        <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-4">Player Statistics</h2>
+        <TopStats title="Stat Leaders" label="Goals" stats={PLAYER_STATS} />
+      </div>
+      <div>
+        <TopStats title="Man of the Match Leaders" label="Awards" stats={MOTM_STATS} />
+      </div>
     </div>
   );
 }
